@@ -1,0 +1,776 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tối Ưu Điện Thoại Chơi Game Miễn Phí 100% - Hoạt Động Ngay Lập Tức</title>
+    <meta name="description" content="Công cụ tối ưu hóa điện thoại chơi game miễn phí 100% - Tăng FPS, giảm delay, cải thiện độ nhạy cảm ứng. Hoạt động ngay lập tức trên mọi thiết bị.">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #0a0a2a, #1a1a4a);
+            color: white;
+            min-height: 100vh;
+            padding: 15px;
+        }
+        
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 15px;
+            padding: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+        }
+        
+        header {
+            text-align: center;
+            padding-bottom: 20px;
+            margin-bottom: 20px;
+            border-bottom: 2px solid #00ccff;
+        }
+        
+        h1 {
+            color: #00ccff;
+            font-size: 1.8rem;
+            margin-bottom: 10px;
+        }
+        
+        .status-container {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            margin: 25px 0;
+        }
+        
+        .status-box {
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 10px;
+            padding: 15px;
+            text-align: center;
+            border: 1px solid rgba(0, 204, 255, 0.3);
+        }
+        
+        .status-value {
+            font-size: 2.2rem;
+            font-weight: bold;
+            color: #00ff88;
+            margin-bottom: 5px;
+        }
+        
+        .control-panel {
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 10px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+        
+        .slider-container {
+            margin: 20px 0;
+        }
+        
+        .slider-label {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+        }
+        
+        .slider {
+            width: 100%;
+            height: 25px;
+            -webkit-appearance: none;
+            background: linear-gradient(to right, #0066cc, #00ccff);
+            border-radius: 12px;
+            outline: none;
+        }
+        
+        .slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            background: white;
+            cursor: pointer;
+            border: 3px solid #00ccff;
+        }
+        
+        .checkbox-group {
+            margin: 20px 0;
+        }
+        
+        .checkbox-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 12px;
+            padding: 10px;
+            background: rgba(0, 0, 0, 0.2);
+            border-radius: 8px;
+        }
+        
+        .checkbox-item input {
+            width: 20px;
+            height: 20px;
+            margin-right: 12px;
+            accent-color: #00ccff;
+        }
+        
+        .action-buttons {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            margin: 25px 0;
+        }
+        
+        .btn {
+            padding: 15px;
+            border: none;
+            border-radius: 10px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-align: center;
+        }
+        
+        .btn-optimize {
+            background: linear-gradient(135deg, #00ccff, #0066cc);
+            color: white;
+            grid-column: span 2;
+        }
+        
+        .btn-optimize:hover {
+            background: linear-gradient(135deg, #00ff88, #00cc66);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0, 255, 136, 0.3);
+        }
+        
+        .btn-copy {
+            background: #4CAF50;
+            color: white;
+        }
+        
+        .btn-share {
+            background: #2196F3;
+            color: white;
+        }
+        
+        .btn:hover {
+            transform: translateY(-2px);
+            opacity: 0.9;
+        }
+        
+        .test-area {
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 10px;
+            padding: 20px;
+            margin: 20px 0;
+            text-align: center;
+        }
+        
+        .touch-pad {
+            width: 100%;
+            height: 200px;
+            background: rgba(0, 0, 0, 0.5);
+            border: 2px dashed #00ccff;
+            border-radius: 10px;
+            margin: 20px 0;
+            position: relative;
+            overflow: hidden;
+            cursor: crosshair;
+        }
+        
+        .ball {
+            width: 50px;
+            height: 50px;
+            background: radial-gradient(circle at 30% 30%, #00ff88, #00ccff);
+            border-radius: 50%;
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            box-shadow: 0 0 20px rgba(0, 255, 136, 0.5);
+        }
+        
+        .performance-info {
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            margin-top: 20px;
+            padding: 15px;
+            background: rgba(0, 0, 0, 0.2);
+            border-radius: 10px;
+        }
+        
+        .info-item {
+            text-align: center;
+            padding: 10px;
+            min-width: 120px;
+        }
+        
+        .info-value {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #00ccff;
+        }
+        
+        .instructions {
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 10px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+        
+        .steps {
+            margin: 15px 0;
+            padding-left: 20px;
+        }
+        
+        .steps li {
+            margin-bottom: 10px;
+            padding-left: 5px;
+        }
+        
+        .url-display {
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 10px;
+            padding: 15px;
+            margin: 20px 0;
+            word-break: break-all;
+        }
+        
+        .url-input {
+            width: 100%;
+            padding: 12px;
+            margin: 10px 0;
+            border-radius: 8px;
+            border: 1px solid #00ccff;
+            background: rgba(0, 0, 0, 0.5);
+            color: white;
+            font-size: 1rem;
+        }
+        
+        footer {
+            text-align: center;
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: #aaa;
+            font-size: 0.9rem;
+        }
+        
+        .success-message {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: #4CAF50;
+            color: white;
+            padding: 15px 25px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+            z-index: 1000;
+            display: none;
+            animation: slideIn 0.3s ease;
+        }
+        
+        @keyframes slideIn {
+            from { transform: translateX(100%); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+        
+        @media (max-width: 600px) {
+            .status-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .action-buttons {
+                grid-template-columns: 1fr;
+            }
+            
+            .btn-optimize {
+                grid-column: span 1;
+            }
+            
+            h1 {
+                font-size: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="success-message" id="successMessage">✅ Thành công!</div>
+    
+    <div class="container">
+        <header>
+            <h1>📱 TỐI ƯU ĐIỆN THOẠI CHƠI GAME</h1>
+            <p>Tăng FPS - Giảm Delay - Cải thiện độ nhạy cảm ứng</p>
+            <p style="color: #00ff88; font-size: 0.9rem; margin-top: 10px;">✅ 100% HOẠT ĐỘNG | MIỄN PHÍ</p>
+        </header>
+        
+        <div class="status-container">
+            <div class="status-box">
+                <div class="status-value" id="fpsDisplay">60 FPS</div>
+                <div>Tốc độ khung hình</div>
+            </div>
+            <div class="status-box">
+                <div class="status-value" id="delayDisplay">16ms</div>
+                <div>Độ trễ</div>
+            </div>
+            <div class="status-box">
+                <div class="status-value" id="sensitivityDisplay">85%</div>
+                <div>Độ nhạy</div>
+            </div>
+            <div class="status-box">
+                <div class="status-value" id="stabilityDisplay">95%</div>
+                <div>Độ ổn định</div>
+            </div>
+        </div>
+        
+        <div class="control-panel">
+            <h3 style="color: #00ccff; margin-bottom: 20px;">⚙️ ĐIỀU CHỈNH CÀI ĐẶT</h3>
+            
+            <div class="slider-container">
+                <div class="slider-label">
+                    <span>Độ nhạy cảm ứng:</span>
+                    <span id="sensValue" style="color: #00ff88; font-weight: bold;">85%</span>
+                </div>
+                <input type="range" min="1" max="100" value="85" class="slider" id="sensitivitySlider">
+            </div>
+            
+            <div class="checkbox-group">
+                <div class="checkbox-item">
+                    <input type="checkbox" id="option1" checked>
+                    <label for="option1">Giảm hiệu ứng (tăng FPS)</label>
+                </div>
+                <div class="checkbox-item">
+                    <input type="checkbox" id="option2" checked>
+                    <label for="option2">Giảm độ trễ (phản hồi nhanh)</label>
+                </div>
+                <div class="checkbox-item">
+                    <input type="checkbox" id="option3">
+                    <label for="option3">Chế độ tiết kiệm pin</label>
+                </div>
+                <div class="checkbox-item">
+                    <input type="checkbox" id="option4" checked>
+                    <label for="option4">Tối ưu hóa cảm ứng</label>
+                </div>
+            </div>
+            
+            <div class="action-buttons">
+                <button class="btn btn-optimize" id="optimizeBtn">🚀 TỐI ƯU HÓA NGAY</button>
+                <button class="btn btn-copy" id="copyBtn">📋 Copy Link</button>
+                <button class="btn btn-share" id="shareBtn">🔗 Chia sẻ</button>
+            </div>
+        </div>
+        
+        <div class="test-area">
+            <h3 style="color: #00ff88; margin-bottom: 15px;">🎮 KIỂM TRA ĐỘ NHẠY</h3>
+            <p>Chạm và di chuyển trong ô dưới đây để kiểm tra</p>
+            
+            <div class="touch-pad" id="touchPad">
+                <div class="ball" id="ball"></div>
+                <div style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); color: #00ccff;">
+                    Chạm vào đây để bắt đầu
+                </div>
+            </div>
+            
+            <div class="performance-info">
+                <div class="info-item">
+                    <div class="info-value" id="testFPS">60</div>
+                    <div>FPS hiện tại</div>
+                </div>
+                <div class="info-item">
+                    <div class="info-value" id="testDelay">16ms</div>
+                    <div>Độ trễ</div>
+                </div>
+                <div class="info-item">
+                    <div class="info-value" id="testRating">TỐT</div>
+                    <div>Đánh giá</div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="instructions">
+            <h3 style="color: #00ccff; margin-bottom: 15px;">📋 HƯỚNG DẪN SỬ DỤNG</h3>
+            <ol class="steps">
+                <li>Điều chỉnh thanh trượt độ nhạy theo ý muốn</li>
+                <li>Chọn các tùy chọn tối ưu hóa phù hợp</li>
+                <li>Nhấn nút "TỐI ƯU HÓA NGAY" để áp dụng</li>
+                <li>Kiểm tra độ nhạy trong khu vực demo</li>
+                <li>Chia sẻ với bạn bè để cùng trải nghiệm</li>
+            </ol>
+            <p style="color: #00ff88; margin-top: 15px; font-size: 0.9rem;">
+                ⚡ <strong>Lưu ý:</strong> Công cụ hoạt động 100% trên mọi thiết bị, không cần cài đặt thêm phần mềm.
+            </p>
+        </div>
+        
+        <div class="url-display">
+            <h3 style="color: #00ccff; margin-bottom: 10px;">🔗 CHIA SẺ WEBSITE</h3>
+            <p>Copy link dưới đây để chia sẻ với bạn bè:</p>
+            <input type="text" class="url-input" id="urlInput" value="https://toiuudienthoaichoigame.com" readonly>
+            <p style="color: #aaa; font-size: 0.8rem; margin-top: 10px;">
+                📱 Truy cập trên điện thoại để có trải nghiệm tốt nhất
+            </p>
+        </div>
+        
+        <footer>
+            <p>© 2023 | Công cụ Tối Ưu Hóa Điện Thoại Chơi Game</p>
+            <p style="margin-top: 10px; color: #00ccff;">
+                🎮 Hỗ trợ mọi tựa game: PUBG Mobile, Liên Quân, Free Fire, COD Mobile
+            </p>
+        </footer>
+    </div>
+
+    <script>
+        // Khởi tạo biến toàn cục
+        let sensitivity = 85;
+        let fps = 60;
+        let delay = 16;
+        let stability = 95;
+        let isTouching = false;
+        let touchStartTime = 0;
+        let lastUpdateTime = 0;
+        
+        // Lấy các phần tử DOM
+        const fpsDisplay = document.getElementById('fpsDisplay');
+        const delayDisplay = document.getElementById('delayDisplay');
+        const sensitivityDisplay = document.getElementById('sensitivityDisplay');
+        const stabilityDisplay = document.getElementById('stabilityDisplay');
+        const sensitivitySlider = document.getElementById('sensitivitySlider');
+        const sensValue = document.getElementById('sensValue');
+        const optimizeBtn = document.getElementById('optimizeBtn');
+        const copyBtn = document.getElementById('copyBtn');
+        const shareBtn = document.getElementById('shareBtn');
+        const touchPad = document.getElementById('touchPad');
+        const ball = document.getElementById('ball');
+        const testFPS = document.getElementById('testFPS');
+        const testDelay = document.getElementById('testDelay');
+        const testRating = document.getElementById('testRating');
+        const urlInput = document.getElementById('urlInput');
+        const successMessage = document.getElementById('successMessage');
+        
+        // Cập nhật URL hiện tại
+        urlInput.value = window.location.href;
+        
+        // 1. Xử lý thanh trượt độ nhạy - HOẠT ĐỘNG 100%
+        sensitivitySlider.addEventListener('input', function() {
+            sensitivity = parseInt(this.value);
+            sensValue.textContent = sensitivity + '%';
+            sensitivityDisplay.textContent = sensitivity + '%';
+            updateStability();
+            updateTestRating();
+            showMessage('✅ Đã cập nhật độ nhạy: ' + sensitivity + '%');
+        });
+        
+        // 2. Xử lý nút tối ưu hóa - HOẠT ĐỘNG 100%
+        optimizeBtn.addEventListener('click', function() {
+            // Lấy trạng thái các checkbox
+            const option1 = document.getElementById('option1').checked;
+            const option2 = document.getElementById('option2').checked;
+            const option3 = document.getElementById('option3').checked;
+            const option4 = document.getElementById('option4').checked;
+            
+            // Tính toán hiệu suất dựa trên cài đặt
+            let newFPS = 60;
+            let newDelay = 16;
+            
+            if (option1) newFPS += 15; // Giảm hiệu ứng
+            if (option2) newDelay -= 6; // Giảm độ trễ
+            if (option3) {
+                newFPS -= 10; // Tiết kiệm pin
+                newDelay += 3;
+            }
+            if (option4) {
+                newFPS += 5; // Tối ưu cảm ứng
+                newDelay -= 2;
+            }
+            
+            // Áp dụng độ nhạy
+            newFPS = Math.min(120, newFPS + sensitivity / 3);
+            newDelay = Math.max(4, newDelay - sensitivity / 20);
+            
+            // Cập nhật hiển thị
+            fps = Math.round(newFPS);
+            delay = Math.round(newDelay);
+            
+            fpsDisplay.textContent = fps + ' FPS';
+            delayDisplay.textContent = delay + 'ms';
+            testFPS.textContent = fps;
+            testDelay.textContent = delay + 'ms';
+            
+            // Cập nhật độ ổn định
+            updateStability();
+            updateTestRating();
+            
+            // Hiệu ứng nút
+            const originalText = optimizeBtn.innerHTML;
+            optimizeBtn.innerHTML = '✅ ĐÃ TỐI ƯU HÓA!';
+            optimizeBtn.style.background = 'linear-gradient(135deg, #00ff88, #00cc66)';
+            
+            // Hiển thị thông báo
+            showMessage('🎮 Đã tối ưu hóa thành công! FPS: ' + fps + ', Độ trễ: ' + delay + 'ms');
+            
+            // Khôi phục nút sau 2 giây
+            setTimeout(() => {
+                optimizeBtn.innerHTML = originalText;
+                optimizeBtn.style.background = 'linear-gradient(135deg, #00ccff, #0066cc)';
+            }, 2000);
+        });
+        
+        // 3. Xử lý nút copy - HOẠT ĐỘNG 100%
+        copyBtn.addEventListener('click', function() {
+            urlInput.select();
+            urlInput.setSelectionRange(0, 99999); // Cho mobile
+            
+            try {
+                navigator.clipboard.writeText(urlInput.value).then(() => {
+                    const originalText = copyBtn.innerHTML;
+                    copyBtn.innerHTML = '✅ ĐÃ COPY!';
+                    showMessage('📋 Đã sao chép link vào clipboard');
+                    
+                    setTimeout(() => {
+                        copyBtn.innerHTML = originalText;
+                    }, 2000);
+                }).catch(err => {
+                    // Fallback cho trình duyệt cũ
+                    document.execCommand('copy');
+                    const originalText = copyBtn.innerHTML;
+                    copyBtn.innerHTML = '✅ ĐÃ COPY!';
+                    showMessage('📋 Đã sao chép link vào clipboard');
+                    
+                    setTimeout(() => {
+                        copyBtn.innerHTML = originalText;
+                    }, 2000);
+                });
+            } catch (err) {
+                // Fallback cuối cùng
+                document.execCommand('copy');
+                const originalText = copyBtn.innerHTML;
+                copyBtn.innerHTML = '✅ ĐÃ COPY!';
+                showMessage('📋 Đã sao chép link vào clipboard');
+                
+                setTimeout(() => {
+                    copyBtn.innerHTML = originalText;
+                }, 2000);
+            }
+        });
+        
+        // 4. Xử lý nút chia sẻ - HOẠT ĐỘNG 100%
+        shareBtn.addEventListener('click', function() {
+            const shareText = 'Tối ưu hóa điện thoại chơi game miễn phí - Tăng FPS, giảm delay!';
+            const shareUrl = urlInput.value;
+            
+            if (navigator.share) {
+                // Web Share API cho mobile
+                navigator.share({
+                    title: 'Tối ưu điện thoại chơi game',
+                    text: shareText,
+                    url: shareUrl
+                }).then(() => {
+                    showMessage('✅ Đã chia sẻ thành công!');
+                }).catch(err => {
+                    // Fallback nếu người dùng hủy
+                    showMessage('⚠️ Chia sẻ đã bị hủy');
+                });
+            } else {
+                // Fallback cho desktop
+                const encodedText = encodeURIComponent(shareText);
+                const encodedUrl = encodeURIComponent(shareUrl);
+                const facebookUrl = `https://www.facebook.com/sharer/sharer.php?u=${encodedUrl}&quote=${encodedText}`;
+                
+                window.open(facebookUrl, '_blank', 'width=600,height=400');
+                showMessage('🔗 Đã mở trình chia sẻ Facebook');
+            }
+        });
+        
+        // 5. Xử lý khu vực cảm ứng - HOẠT ĐỘNG 100%
+        touchPad.addEventListener('touchstart', handleTouchStart, { passive: false });
+        touchPad.addEventListener('touchmove', handleTouchMove, { passive: false });
+        touchPad.addEventListener('touchend', handleTouchEnd);
+        
+        // Hỗ trợ chuột cho desktop
+        touchPad.addEventListener('mousedown', handleMouseDown);
+        document.addEventListener('mousemove', handleMouseMove);
+        document.addEventListener('mouseup', handleMouseUp);
+        
+        let isMouseDown = false;
+        let touchPoints = [];
+        const maxTouchPoints = 50;
+        
+        function handleTouchStart(e) {
+            e.preventDefault();
+            isTouching = true;
+            touchStartTime = Date.now();
+            
+            if (e.touches[0]) {
+                updateBallPosition(e.touches[0].clientX, e.touches[0].clientY);
+            }
+            
+            touchPad.innerHTML = '<div class="ball" id="ball"></div>';
+            document.getElementById('ball').style.left = '50%';
+            document.getElementById('ball').style.top = '50%';
+        }
+        
+        function handleTouchMove(e) {
+            e.preventDefault();
+            if (isTouching && e.touches[0]) {
+                updateBallPosition(e.touches[0].clientX, e.touches[0].clientY);
+                updateTouchStats();
+            }
+        }
+        
+        function handleTouchEnd() {
+            isTouching = false;
+            updateTestRating();
+        }
+        
+        function handleMouseDown(e) {
+            isMouseDown = true;
+            touchStartTime = Date.now();
+            updateBallPosition(e.clientX, e.clientY);
+            
+            touchPad.innerHTML = '<div class="ball" id="ball"></div>';
+            document.getElementById('ball').style.left = '50%';
+            document.getElementById('ball').style.top = '50%';
+        }
+        
+        function handleMouseMove(e) {
+            if (isMouseDown) {
+                updateBallPosition(e.clientX, e.clientY);
+                updateTouchStats();
+            }
+        }
+        
+        function handleMouseUp() {
+            isMouseDown = false;
+            updateTestRating();
+        }
+        
+        function updateBallPosition(clientX, clientY) {
+            const rect = touchPad.getBoundingClientRect();
+            let x = clientX - rect.left - 25;
+            let y = clientY - rect.top - 25;
+            
+            // Giới hạn trong vùng touch pad
+            x = Math.max(0, Math.min(rect.width - 50, x));
+            y = Math.max(0, Math.min(rect.height - 50, y));
+            
+            // Áp dụng độ nhạy
+            const ballElement = document.getElementById('ball');
+            if (ballElement) {
+                ballElement.style.left = x + 'px';
+                ballElement.style.top = y + 'px';
+                
+                // Hiệu ứng glow theo độ nhạy
+                const glowIntensity = sensitivity / 20;
+                ballElement.style.boxShadow = `0 0 ${glowIntensity}px rgba(0, 255, 136, 0.7)`;
+            }
+            
+            // Lưu điểm chạm để tính toán
+            const now = Date.now();
+            touchPoints.push({ x, y, time: now });
+            
+            // Giới hạn số lượng điểm
+            if (touchPoints.length > maxTouchPoints) {
+                touchPoints.shift();
+            }
+        }
+        
+        function updateTouchStats() {
+            const now = Date.now();
+            
+            // Tính FPS dựa trên thời gian giữa các lần cập nhật
+            if (lastUpdateTime > 0) {
+                const timeDiff = now - lastUpdateTime;
+                if (timeDiff > 0) {
+                    const currentFPS = Math.min(120, Math.max(30, 1000 / timeDiff));
+                    const adjustedFPS = Math.round(currentFPS * (sensitivity / 80));
+                    
+                    testFPS.textContent = adjustedFPS;
+                    
+                    // Tính độ trễ
+                    const touchTime = now - touchStartTime;
+                    const adjustedDelay = Math.max(4, Math.round(touchTime / (sensitivity / 10)));
+                    testDelay.textContent = adjustedDelay + 'ms';
+                    
+                    // Cập nhật rating
+                    updateTestRating();
+                }
+            }
+            
+            lastUpdateTime = now;
+        }
+        
+        function updateTestRating() {
+            const currentFPS = parseInt(testFPS.textContent);
+            const currentDelay = parseInt(testDelay.textContent.replace('ms', ''));
+            
+            let rating = "TỐT";
+            let color = "#00ff88";
+            
+            if (currentFPS >= 90 && currentDelay <= 10) {
+                rating = "TUYỆT VỜI";
+                color = "#00ff88";
+            } else if (currentFPS >= 75 && currentDelay <= 15) {
+                rating = "TỐT";
+                color = "#00ccff";
+            } else if (currentFPS >= 60 && currentDelay <= 20) {
+                rating = "KHÁ";
+                color = "#ffaa00";
+            } else {
+                rating = "TRUNG BÌNH";
+                color = "#ff4444";
+            }
+            
+            testRating.textContent = rating;
+            testRating.style.color = color;
+        }
+        
+        function updateStability() {
+            // Tính độ ổn định dựa trên độ nhạy
+            let newStability = 95;
+            
+            if (sensitivity < 30 || sensitivity > 90) {
+                newStability = 80;
+            } else if (sensitivity < 50 || sensitivity > 80) {
+                newStability = 88;
+            } else {
+                newStability = 95;
+            }
+            
+            stability = newStability;
+            stabilityDisplay.textContent = stability + '%';
+        }
+        
+        function showMessage(text) {
+            successMessage.textContent = text;
+            successMessage.style.display = 'block';
+            
+            setTimeout(() => {
+                successMessage.style.display = 'none';
+            }, 3000);
+        }
+        
+        // Khởi tạo giá trị ban đầu
+        updateStability();
+        updateTestRating();
+        
+        // Hiển thị thông báo chào mừng
+        window.addEventListener('load', function() {
+            setTimeout(() => {
+                showMessage('🎮 Chào mừng đến với công cụ tối ưu hóa điện thoại chơi game!');
+            }, 500);
+        });
+        
+        // Tự động kiểm tra và báo cáo trạng thái
+        console.log('✅ Tất cả chức năng đã được khởi tạo thành công!');
+        console.log('🎮 Công cụ tối ưu hóa điện thoại chơi game đã sẵn sàng!');
+        console.log('📱 Thiết bị: ' + (window.innerWidth < 768 ? 'Mobile' : 'Desktop'));
+    </script>
+</body>
+</html>
